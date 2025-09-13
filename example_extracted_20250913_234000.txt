@@ -1,0 +1,339 @@
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+AMAZON PVT. LABELS  
+ 
+ 
+ 
+Proposal  for Implementation  of  
+Quality360  
+Monthly Vendor Performance Automation  
+By 
+3Frames  Software  Labs Pvt Ltd 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+This document contains some information that is proprietary and confidential to 3Frames Software Labs Pvt Ltd, which shall  
+not be disclosed outside 3Frames Software Labs Pvt Ltd, transmitted, or duplicated, used in whole or in part for any purpose  
+other  than its intended  purpose.  Any use or disclosure  in whole  or in part of this information  without  express  written  permission  
+of 3Frames Software Labs Pvt  Ltd is prohibited.  
+ 
+Any other  company  and product  names  mentioned  are used for identification  purposes  only, and may be trademarks  of their 
+respective  owners.  
+ 
+© Copyright  2019.  3Frames  Software  Labs Pvt Ltd 
+Page  2 AWPB /25-26/001  
+DOCUMENT  IDENTIFICATION  
+ 
+ 
+Document  Author   
+Punit Chauhan  
+ 
+Date  
+28/08/2025 
+ 
+Proposal  Validity   
+28/09/2025 
+ 
+3Frames Ref No   
+ AWPB /25-26/001 
+ 
+Submitted By   
+3Frames  Software  Labs Pvt Ltd 
+ 
+Customer /Technical Query   
+Mr. Ramesh Bachiraju  
+3Frames Software Labs Pvt Ltd  
+Mobile: +91 -9945173732  
+Email  : ramesh@3frameslab.com  
+ 
+ 
+Document  Contact   
+Mr. Punit Chauhan  
+3Frames Software Labs Pvt Ltd  
+Mobile: +91 -9342471422  
+Email  : punit@3frameslab.com  
+ 
+Sales Contact   
+Mr. Punit Chauhan  
+3Frames Software Labs Pvt Ltd  
+Mobile: +91 -9342471422  
+Email  : punit@3frameslab.com  
+Page  3 AWPB /25-26/001  
+ 
+ 3FRAMES SOFTWARE LABS PVT LTD   
+         AMAZON PVT. LABELS  
+      Monthly Vendor Performance Automation of Email & Records  
+Project  Code  AWPB /25-26/001 
+ 
+Date  28/08/2025 
+Revision  No.  
+Date  Page  Sec Old New  Amendments  made  
+      
+      
+      
+      
+      
+ 
+Page  4 AWPB /25-26/001  
+Table  of Contents  
+Contents  
+1 Objective  ................................ ................................ ............................  5 
+2 Background  ................................ ................................ ..........................  5 
+3 Scope  of Work – Phase 1  ................................ ................................ ...........  5 
+2 Commercial  Terms and Conditions  ................................ ...............................  8 
+3 Terms  and conditions:  ................................ ................................ .............  9 
+4 Payment Terms  ................................ ................................ .....................  9 
+ 
+AWPB /25-26/001 Page  5  
+1 Objective  
+ 
+To provide  a comprehensive  technical  and commercial  proposal  for the Monthly 
+Vendor Performance Automation for Email & Records  for AMAZON PVT. LABELS . 
+To design, develop, and deploy a digital solution within the iAssure platform 
+that automates the distribution, storage, retrieval, and controlled access of 
+monthly HTML reports for sellers, vendors, and factories. The solution will 
+ensure secure, timely, and filtered access  to reports, improving operational 
+efficiency, transparency, and compliance.  
+ 
+2 Background  
+o The c urrent process is manage d on a manual emailing system  which is time 
+consuming, people dependent and has certain limitation s & challenges for the users .  
+o Objective is to streamline  and automate the process  to eliminate manual 
+intervention . 
+ 
+o Value:  
+1. No manual intervention – towards Zero touch  
+2. Save time, eliminate manual & duplication of work   
+3. Centralize Storage space on iAssure platform for respective users.  
+3 Scope  of Work  –  
+ 
+(a) Objective  
+(i) To design, develop, and deploy a digital solution within the iAssure 
+platform that automates the distribution, storage, retrieval, and 
+controlled access of monthly HTML reports for sellers, vendors, and 
+factories. The solution will ensure secure, timely, and filtered access  to 
+reports, improving operational efficiency, transparency, and compliance.  
+Automate Monthly email of HTML Reports link to respective factory, 
+vendor & selle r. 
+(b) Functional Scope - Report Automation  
+(i) Automate monthly email distribution of HTML Report links to respective 
+factories, vendors, and sellers.  
+(ii) Ensure emails are sent on predefined schedules with minimal manual 
+intervention.  
+(iii) Allow admin to trigger on-demand report emails  or resend reports when 
+needed.  
+ 
+(c) File Storage & Retrieval  
+(i) Provide a dedicated HTML Reports Tab/Placeholder in iAssure for storing 
+and accessing reports.  
+(ii) Allow users to locate reports using multiple filter criteria, such as: Seller 
+Name, Vendor Name, Factory Name, Date Range, File name etc  
+(iii) Predefined Time Frames (Last 3 Months, 1 Month, 1 Year)  
+(iv) Enable direct report view from the iAssure interface  
+(v) Support click -to-open actions for HTML reports.  
+AWPB /25-26/001 Page  6  
+ 
+(d) File Naming Logic  
+(i) HTML File name will follow the logic:  
+Seller(VALUE), Vendor(VALUE), Factory(VALUE), MM/YYYY – <Unique 
+Code>  Example: Seller(Clicktek), Vendor(Sumangal Pvt Ltd), 
+Factory(Jackson Pvt Ltd), Jan 2025 – CTSUJC0125  
+ 
+(e) Confirmation from Amazon required for:  
+(i) Whether Factory is always linked to one or more GL codes (to optimize 
+filtering). YES- Multiple GL can also be allocated to the factory.  
+(ii) Consis tency of Seller -Vendor -Factory mapping.  YES Amazon to Provide . 
+(iii) Sent Email conformation required. (not needed)  
+(iv) Dashboard – needed?  
+1. Tabular format report on portal to show  
+a. Month wise  
+i. No of Factory  
+ii. No of email sent  (Not need)   
+iii. No of vendors  
+iv. No of email sent  (Not need)  
+v. No of seller  
+vi. No of email sent  (Not need)  
+vii. How many file have come out of number of factories.  
+viii. HTML pending list  report  
+ 
+(f) Workflow  
+(i) Amazon Central Team ( IT) sends the HTML file to a designated email ID.  
+(ii) The file is auto-ingested  into the correct folder in iAssure.  
+(iii) iAssure automatically have repository user wise. (No Monthly emails)  
+(iv) Admin, Seller, Vendor if needed can trigger the HTML email for 
+particular set of factories. Select multiple Factory and trigger.  
+(v) Reports can be accessed in 3 ways:  
+1. As an email attachment . 
+2. Through the iAssure Portal HTML Reports Tab . 
+ 
+(g) User Access Control  
+(i) Access to reports will be role-based and login -controlled : 
+1. Factory Users: Access only their own factory’s reports.  
+2. Vendor Users: Access only vendor -specific reports.  
+3. Seller Users: Access all reports related to their seller account.  
+4. Admin Users: Full access to all reports and user management.  
+(ii) Access permissions to be dynamically linked to user master data  for 
+Seller -Vendor -Factory mapping.  
+ 
+(h) Admin Capabilities  
+(i) Replace individual HTML files if incorrect data is found.  
+(ii) Bulk replace files by resending the same filename  via designated email 
+(automatic overwrite).  
+(iii) Single or Group multiple reports and send in a single batch email to a 
+seller/vendor/factory.  
+AWPB /25-26/001 Page  7  
+(iv) Generate distribution logs  for auditing who accessed or downloaded 
+which file and when.  
+(v) User creation, edit, delete, deactivate  
+(vi) User creation through certain attributes like GL, Brand etc  
+ 
+(i) Deliverables  
+(i) Functional HTML Report Automation Module in iAssure.  
+(ii) User role -based access control system.  
+(iii) Filterable report search interface.  
+(iv) Admin control panel for file replacement & mass distribution.  
+(v) Email automation templates with placeholders for dynamic values.  
+(vi) Technical and user documentation.  
+(vii) Training for admin and power users.  
+(j) Exclusions – Out of Scope   
+(i) Creation of HTML reports (assumed provided by Amazon).  
+(ii) Changes to Amazon’s internal report generation logic.  
+(iii) Auto data extraction from HTML for Analysis. (phase 2 if needed)  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+AWPB /25-26/001 Page  8  
+ 
+4 Commercial  Terms and Conditions  
+ 
+License  Module  
+S.no Digital  Solution  Payment 
+Schedule  Pricing in (INR) 
+Excluding GST  
+1 Onboarding & White Labelling Costs, Configuration , 
+Admin Portal, Role based configuration , Dashboard  One time  INR 6,25,000/ - 
+2 (Software License + Support)  Monthly  NIL 
+3 Server Cost  Monthly  NIL 
+ 
+Value Added Services  
+2 Change Request - Over & above the agreed 
+SoW. (T&M basis) (T&M Basis)  One time (If required)  INR10,000/ - per man 
+day 
+1. The work will commence:  
+a. Post Signing of detail Scope of Work & commercial Proposal.  
+b. Formal Agreement  
+c. PO. 
+2. Support of 15 -man hours Per month.  
+3. Agreement  
+a. Agreement period for 2 years.  
+b. Agreement renewal (post 2 years) for Cost revision & Scope (if any).  
+c. Any Change in the SoW post agreement, impacting the cost on Support, will impact the 
+AMC or Server or both cost. 
+ 
+ 
+5 Time line  
+ 
+Deliverable  Closure  Time  
+QA module   6 to 8  weeks from signed agreement, PO.  
+Advance as mentioned above  
+KPI Dashboard  4 to 5 Weeks  from the Requirement and 
+understanding.   
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+AWPB /25-26/001 Page  9  
+ 
+6 Terms  and conditions:  
+o GST at 18 % 
+o All governmental  local/Central  taxes  & levies  at the time of invoicing  will be 
+borne  by the customer  
+7 Payment Terms  
+o 3Frames shall raise invoices as per the above schedule and AMAZON PVT. LABELS  
+shall pay 3Frames  within Thirty (30) days of receipt of the invoices subject to the 
+delivery of service by  3Frames  to the satisfaction  of AMAZON PVT. LABELS  by the 
+way of sign off by the Project  Manager.  The invoices  shall be addressed  to: AMAZON 
+PVT. LABELS  Development Centre India Private Limited .. 
+ 
+o Validity  of the Offer:  Ten (30) days from the date of this proposal  
+      Proposal Signature  
+For ,  
+AMAZON PVT. LABELS  For, 
+3FRAMES  SOFTWARE  LABS PVT LTD 
+ 
+Name:   (                              ) Name:  Punit Chauhan  
+Designation:  (                      ) Designation:  Head Sales and Solution  
+Date:  __/__/____  Date:  28/08/2025 
+ 
+
