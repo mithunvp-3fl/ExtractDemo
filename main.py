@@ -1,42 +1,32 @@
 import PyPDF2
 from datetime import datetime
-import langextract as lx
 import os
+import langextract as lx
+import streamlit as st
+import tempfile
+from extraction_utils import perform_extraction
 
-def extract_pdf_content(pdf_path):
-    """Extract text content from PDF file"""
+def extract_pdf_content(pdf_file):
+    """Extract text content from PDF file or file-like object"""
     try:
-        with open(pdf_path, 'rb') as file:
-            reader = PyPDF2.PdfReader(file)
-            text_content = ""
+        if hasattr(pdf_file, 'read'):
+            # File-like object (uploaded file)
+            reader = PyPDF2.PdfReader(pdf_file)
+        else:
+            # File path string
+            with open(pdf_file, 'rb') as file:
+                reader = PyPDF2.PdfReader(file)
 
-            for page_num in range(len(reader.pages)):
-                page = reader.pages[page_num]
-                text_content += page.extract_text() + "\n"
+        text_content = ""
+        for page_num in range(len(reader.pages)):
+            page = reader.pages[page_num]
+            text_content += page.extract_text() + "\n"
 
         return text_content
     except Exception as e:
         print(f"Error reading PDF: {e}")
         return None
 
-def convert_df(ext_result):
-    """Convert extraction results to dictionary with logging"""
-    print(f"Processing {len(ext_result.extractions)} extractions...")
-    dic = {}
-
-    for r in ext_result.extractions:
-        extraction_class = r.extraction_class
-        print(f"Found {extraction_class}: {r.extraction_text}")
-
-        if extraction_class not in dic:
-            dic[extraction_class] = r.extraction_text
-            print(f"Added new class '{extraction_class}' with value: {r.extraction_text}")
-        else:
-            dic[extraction_class] += " , " + r.extraction_text
-            print(f"Appended to existing class '{extraction_class}': {r.extraction_text}")
-
-    print(f"Final dictionary contains {len(dic)} unique extraction classes")
-    return dic
 
 def save_to_timestamped_file(content, original_filename):
     """Save content to a timestamped text file"""
@@ -53,96 +43,138 @@ def save_to_timestamped_file(content, original_filename):
         print(f"Error saving file: {e}")
         return None
 
+def extract_structured_data_example2(text_content):
+    """Extract structured data using langextract"""
+
+    # Create extraction examples using lx.data
+    examples1 = [
+        lx.data.ExampleData(
+            text="Zomato Food Order: Summary and Receipt Order ID: Order Time: Customer Name: Delivery Address: Restaurant Name: Restaurant Address: Delivery partner's Name: Item 6836763964 04 May 2025, 03:52 PM Mithun Pattankar room 303, Habitat Service Apartment, Lane Number 13F,Vidyanagar,Dhanori,Pune VFV Shop 29, CTC 218, Shubh Gateway, New Airport Road, Viman Nagar, Pune Dharmendra Suhas Tayad",
+            extractions=[
+                lx.data.Extraction(
+                    extraction_class="order id",
+                    extraction_text="45785969875",
+                    attributes={
+                        "order id": "1235478",
+                    },
+                ),
+                lx.data.Extraction(
+                    extraction_class="Customer name",
+                    extraction_text="naveen naik",
+                    attributes={
+                        "Customer name": "",
+                    },
+                ),
+                lx.data.Extraction(
+                    extraction_class="restaurant name",
+                    extraction_text="A2B Hotels",
+                    attributes={
+                        "restaurant name": "A2B Hotel",
+                    }
+                ),
+                lx.data.Extraction(
+                    extraction_class="Delivery_partners_Name",
+                    extraction_text="Deehraj Pradhan",
+                    attributes={
+                        "Delivery_partners_Name": "john doe",
+                    }
+                ),
+                lx.data.Extraction(
+                    extraction_class="item",
+                    extraction_text="pizza, thali, burger, juice, sweets",
+                    attributes={
+                        "item": "",
+                    }
+                ),
+                lx.data.Extraction(
+                    extraction_class="Unit Price",
+                    extraction_text="200, 458, 25",
+                    attributes={
+                        "unit_price": "65",                        
+                    }
+                ),
+                lx.data.Extraction(
+                    extraction_class="totalPrice",
+                    extraction_text="254, 785",
+                    attributes={
+                        "totalPrice": "741"
+                    }
+                ),
+            ]
+        ),
+    ]
+
+    # Define extraction prompt
+    prompt1 = "Extract data from food delivery receipt. Extract the orderid, customer name, restaurant, partner name, item and its total price."
+
+    return perform_extraction(text_content, examples1, prompt1)
+
 def extract_structured_data(text_content):
     """Extract structured data using langextract"""
-    
-    try:
-        # Create extraction examples using lx.data
-        examples = [
-            lx.data.ExampleData(
-                text="This document contains some information that is proprietary and confidential to 3Frames Software Labs Pvt Ltd, which shall  not be disclosed outside 3Frames Software Labs Pvt Ltd, transmitted, or duplicated, used in whole or in part for any purpose  other  than its intended  purpose.  Any use or disclosure  in whole  or in part of this information  without  express  written  permission  of 3Frames Software Labs Pvt  Ltd is prohibited.   Any other  company  and product  names  mentioned  are used for identification  purposes  only, and may be trademarks  of their respective  owners.  ",
-                extractions=[
-                    lx.data.Extraction(
-                        extraction_class="Author",
-                        extraction_text="mithun",
-                        attributes={
-                            "document_author": "Mithun Pattankar",
-                        },
-                    ),
-                    lx.data.Extraction(
-                        extraction_class="email",
-                        extraction_text="mithun@3frameslab.com, pooja@gmail.com",
-                        attributes={
-                            "email_contact": "mithun@3frameslab.com",
-                        },
-                    ),
-                    lx.data.Extraction(
-                        extraction_class="objective",
-                        extraction_text="provide comprehensive document for report, improving compliance",
-                        attributes={
-                            "objective": "The solution will ensure secure, timely, and filtered access to reports",
-                        }
-                    ),
-                    lx.data.Extraction(
-                        extraction_class="code",
-                        extraction_text="DG/547",
-                        attributes={
-                            "prodject_code": "DG/547",
-                        }
-                    ),
-                    lx.data.Extraction(
-                        extraction_class="outOfScope",
-                        extraction_text="any assumptions during implementation, internal logic applied, complex analysis",
-                        attributes={
-                            "outOfScope": "",
-                        }
-                    ),
-                ]
-            ),
-        ]
 
-        # Define extraction prompt
-        prompt = "Extract the document author, email, out of scope, and objective from the document."
+    # Create extraction examples using lx.data
+    examples = [
+        lx.data.ExampleData(
+            text="This document contains some information that is proprietary and confidential to 3Frames Software Labs Pvt Ltd, which shall  not be disclosed outside 3Frames Software Labs Pvt Ltd, transmitted, or duplicated, used in whole or in part for any purpose  other  than its intended  purpose.  Any use or disclosure  in whole  or in part of this information  without  express  written  permission  of 3Frames Software Labs Pvt  Ltd is prohibited.   Any other  company  and product  names  mentioned  are used for identification  purposes  only, and may be trademarks  of their respective  owners.  ",
+            extractions=[
+                lx.data.Extraction(
+                    extraction_class="Author",
+                    extraction_text="mithun",
+                    attributes={
+                        "document_author": "Mithun Pattankar",
+                    },
+                ),
+                lx.data.Extraction(
+                    extraction_class="email",
+                    extraction_text="mithun@3frameslab.com, pooja@gmail.com",
+                    attributes={
+                        "email_contact": "mithun@3frameslab.com",
+                    },
+                ),
+                lx.data.Extraction(
+                    extraction_class="objective",
+                    extraction_text="provide comprehensive document for report, improving compliance",
+                    attributes={
+                        "objective": "The solution will ensure secure, timely, and filtered access to reports",
+                    }
+                ),
+                lx.data.Extraction(
+                    extraction_class="code",
+                    extraction_text="DG/547",
+                    attributes={
+                        "prodject_code": "DG/547",
+                    }
+                ),
+                lx.data.Extraction(
+                    extraction_class="outOfScope",
+                    extraction_text="any assumptions during implementation, internal logic applied, complex analysis",
+                    attributes={
+                        "outOfScope": "",
+                    }
+                ),
+                lx.data.Extraction(
+                    extraction_class="Time Line",
+                    extraction_text="closure time for deliverables of various module name",
+                    attributes={
+                        "deliverable": "module",
+                        "closure time": "1 -2 weeks from understanding",
+                    }
+                ),
+                lx.data.Extraction(
+                    extraction_class="OfferValidity",
+                    extraction_text="validity of the offer from the proposal",
+                    attributes={
+                        "validity": ""
+                    }
+                ),
+            ]
+        ),
+    ]
 
-        # Perform extraction
-        result = lx.extract(
-        text_or_documents=text_content,
-        prompt_description=prompt,
-        examples=examples,
-        model_id="gemma3:4b",
-        #model_id="gemini-2.5-flash",
-        #api_key="AIzaSyCDzOCdCFKEtm1Q4qb60wU3z447RShrMJA",
-        model_url="http://localhost:11434",  # Endpoint URL for self-hosted model. Default Ollama server URL is used here.
-        fence_output=False,  # Whether to expect/generate fenced output (```json or ```yaml). When True, model is prompted to generate fenced output and the resolver expects it. When False, raw JSON/YAML is expected.
-        use_schema_constraints=False,  # Whether to generate schema constraints for models. LangExtract doesn't implement schema constraints for Ollama models yet
-        max_char_buffer=2000,  # Max number of characters for inference
-        extraction_passes=2,  # Number of sequential extraction attempts to improve recall and find additional entities. Defaults to 1 (standard single extraction). When > 1, the system performs multiple independent extractions and merges non-overlapping results.
-        temperature=0.0
-    )
-        #result = extractor(text_content)
-        print(f"Extraction results saved to extracted_entities.json")
-        #lx.io.save_annotated_documents([result], output_name="outputFile.jsonl", output_dir=".")
+    # Define extraction prompt
+    prompt = "Extract the document author, email, out of scope, time line and objective, validity from the document. Extract exact words."
 
-        # Convert results to dictionary and iterate through key-values
-        dic = convert_df(result)
-        print("\n=== EXTRACTED KEY-VALUE PAIRS ===")
-
-        # Save key-value pairs to a new file
-        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-        keyvalue_filename = f"extracted_keyvalues_{timestamp}.txt"
-
-        with open(keyvalue_filename, 'w', encoding='utf-8') as kvfile:
-            kvfile.write("=== EXTRACTED KEY-VALUE PAIRS ===\n\n")
-            for key, value in dic.items():
-                print(f"{key}: {value}")
-                kvfile.write(f"{key}: {value}\n")
-
-        print(f"\nKey-value pairs saved to: {keyvalue_filename}")
-
-        return result
-    except Exception as e:
-        print(f"Error with langextract: {e}")
-        return None
+    return perform_extraction(text_content, examples, prompt)
 
 def save_extracted_data(data, original_filename):
     """Save extracted structured data to file"""
@@ -165,35 +197,166 @@ def save_extracted_data(data, original_filename):
         print(f"Error saving structured data: {e}")
         return None
 
+def streamlit_app():
+    """Streamlit web application for PDF extraction"""
+    st.set_page_config(
+        page_title="PDF Content Extractor",
+        page_icon="📄",
+        layout="wide",
+        initial_sidebar_state="expanded"
+    )
+
+    # Sidebar navigation
+    st.sidebar.title("Navigation")
+    page = st.sidebar.selectbox(
+        "Choose a section",
+        ["Example 1", "Example 2"]
+    )
+
+    # Main title
+    st.title("PDF Content Extractor using LangExtract")
+
+    if page == "Example 1":
+        pdf_extraction_page()
+    elif page == "Example 2":
+        pdf_extraction_page_2()    
+
+def pdf_extraction_page():
+    """Main PDF extraction functionality"""
+    st.header("📄 PDF Extraction - Example 1")
+    st.write("Upload a PDF file to extract its content and structured data")
+
+    # File upload control
+    uploaded_file = st.file_uploader("Choose a PDF file", type="pdf")
+
+    if uploaded_file is not None:
+        st.success(f"File uploaded: {uploaded_file.name}")
+
+        if st.button("Extract Content"):
+            with st.spinner("Extracting content from PDF..."):
+                # Extract content from uploaded PDF
+                content = extract_pdf_content(uploaded_file)
+
+                if content:
+                    st.success("PDF content extracted successfully!")
+                    st.write(f"Extracted {len(content)} characters")
+
+                    # Save extracted content to timestamped file
+                    output_file = save_to_timestamped_file(content, uploaded_file.name)
+                    if output_file:
+                        st.info(f"Raw content saved to: {output_file}")
+
+                    # Show preview of extracted content
+                    #st.subheader("Extracted Content Preview")
+                    #st.text_area("Content", content[:1000] + ("..." if len(content) > 1000 else ""), height=200)
+
+                    # Extract structured data
+                    with st.spinner("Extracting structured data..."):
+                        extraction_result = extract_structured_data(content)
+
+                        if extraction_result:
+                            structured_data, dic = extraction_result
+                            data_file = save_extracted_data(structured_data, uploaded_file.name)
+                            if data_file:
+                                st.success("Structured data extraction completed!")
+                                st.info(f"Structured data saved to: {data_file}")
+
+                                # Display extracted key-value pairs
+                                st.subheader("Extracted Key-Value Pairs")
+                                for key, value in dic.items():
+                                    st.write(f"**{key}:** {value}")
+                        else:
+                            st.warning("No structured data could be extracted")
+                else:
+                    st.error("Failed to extract content from PDF")
+
+def pdf_extraction_page_2():
+    """Main PDF extraction functionality"""
+    st.header("📄 PDF Extraction - Example 2")
+    st.write("Upload a PDF file to extract its content and structured data")
+
+    # File upload control
+    uploaded_file = st.file_uploader("Choose a PDF file", type="pdf")
+
+    if uploaded_file is not None:
+        st.success(f"File uploaded: {uploaded_file.name}")
+
+        if st.button("Extract Content"):
+            with st.spinner("Extracting content from PDF... 2"):
+                # Extract content from uploaded PDF
+                content = extract_pdf_content(uploaded_file)
+
+                if content:
+                    st.success("PDF content extracted successfully!")
+                    st.write(f"Extracted {len(content)} characters")
+
+                    # Save extracted content to timestamped file
+                    output_file = save_to_timestamped_file(content, uploaded_file.name)
+                    if output_file:
+                        st.info(f"Raw content saved to: {output_file}")
+
+                    # Show preview of extracted content
+                    st.subheader("Extracted Content Preview")
+                    st.text_area("Content", content[:1000] + ("..." if len(content) > 1000 else ""), height=200)
+
+                    # Extract structured data
+                    with st.spinner("Extracting structured data... Example 2"):
+                        extraction_result = extract_structured_data_example2(content)
+
+                        if extraction_result:
+                            structured_data, dic = extraction_result
+                            data_file = save_extracted_data(structured_data, uploaded_file.name)
+                            if data_file:
+                                st.success("Structured data extraction completed!")
+                                st.info(f"Structured data saved to: {data_file}")
+
+                                # Display extracted key-value pairs
+                                st.subheader("Extracted Key-Value Pairs")
+                                for key, value in dic.items():
+                                    st.write(f"**{key}:** {value}")
+                        else:
+                            st.warning("No structured data could be extracted")
+                else:
+                    st.error("Failed to extract content from PDF")                    
+
+
 def main():
-    pdf_filename = "example.pdf"
+    """Main function - can run either CLI or Streamlit mode"""
+    # Check if running in Streamlit
+    try:
+        # This will work only when running with Streamlit
+        streamlit_app()
+    except:
+        # Fallback to CLI mode for backward compatibility
+        pdf_filename = "example.pdf"
 
-    if not os.path.exists(pdf_filename):
-        print(f"Error: {pdf_filename} not found in current directory")
-        return
+        if not os.path.exists(pdf_filename):
+            print(f"Error: {pdf_filename} not found in current directory")
+            return
 
-    print(f"Extracting content from {pdf_filename}...")
-    content = extract_pdf_content(pdf_filename)
+        print(f"Extracting content from {pdf_filename}...")
+        content = extract_pdf_content(pdf_filename)
 
-    if content:
-        output_file = save_to_timestamped_file(content, pdf_filename)
-        if output_file:
-            print(f"PDF extraction completed successfully!")
-            print(f"Extracted {len(content)} characters")
+        if content:
+            output_file = save_to_timestamped_file(content, pdf_filename)
+            if output_file:
+                print(f"PDF extraction completed successfully!")
+                print(f"Extracted {len(content)} characters")
 
-            # Extract structured data using langextract
-            print("Extracting structured data with langextract...")
-            structured_data = extract_structured_data(content)
+                # Extract structured data using langextract
+                print("Extracting structured data with langextract...")
+                extraction_result = extract_structured_data(content)
 
-            if structured_data:
-                data_file = save_extracted_data(structured_data, pdf_filename)
-                if data_file:
-                    print("Structured data extraction completed!")
-                    #print(f"Extracted data: {structured_data}")
-            else:
-                print("No structured data could be extracted")
-    else:
-        print("Failed to extract content from PDF")
+                if extraction_result:
+                    structured_data, dic = extraction_result
+                    data_file = save_extracted_data(structured_data, pdf_filename)
+                    if data_file:
+                        print("Structured data extraction completed!")
+                        #print(f"Extracted data: {structured_data}")
+                else:
+                    print("No structured data could be extracted")
+        else:
+            print("Failed to extract content from PDF")
 
 if __name__ == "__main__":
     main()
